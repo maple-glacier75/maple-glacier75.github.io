@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麻花传媒映画 | 影像制作与内容出品观察</title>
+<meta name="description" content="麻花传媒映画以影像制作与内容出品为核心，本文从创作流程、作品类型、团队协作与行业观察等角度，梳理麻花传媒映画的制作思路与内容方向。">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#3358c4;
+  --brand-deep:#22377a;
+  --accent:#e07a3f;
+  --accent-soft:#f6e3d6;
+  --ink:#1e2532;
+  --ink-soft:#4b5568;
+  --line:#dfe3ed;
+  --surface:#ffffff;
+  --surface-alt:#f3f5fb;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(34,55,122,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--surface);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw + 10px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.02em;color:var(--brand-deep);font-size:1.12rem}
+.logo .dot{width:1.7rem;height:1.7rem;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block;flex:0 0 auto}
+nav.main ul{display:flex;gap:.4rem;list-style:none;margin:0;padding:0}
+nav.main a{display:inline-block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-soft);font-size:.94rem;font-weight:600}
+nav.main a:hover,nav.main a:focus-visible{background:var(--surface-alt);color:var(--brand-deep);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.search-box{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.3rem .3rem .3rem .8rem;background:var(--surface-alt)}
+.search-box input{border:0;background:transparent;font:inherit;font-size:.9rem;width:9.5rem;color:var(--ink);outline:none}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.search-box button:hover{background:var(--brand-deep)}
+.burger{display:none;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:.45rem .6rem;cursor:pointer;font-size:1rem}
+.burger span{display:block;width:1.2rem;height:2px;background:var(--ink);margin:3px 0;transition:.2s}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#eef2ff 0%,#f8f5f0 60%,#fdf1e8 100%);padding:clamp(2.4rem,5vw,4.5rem) 0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-8vw;top:-10vw;width:38vw;height:38vw;border-radius:50%;background:radial-gradient(circle,rgba(224,122,63,.18),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero h1{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.25;margin:.4rem 0 1rem;letter-spacing:.01em}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--brand-deep);border-radius:999px;padding:.25rem .85rem;font-size:.82rem;font-weight:700;letter-spacing:.08em}
+.hero p.lead{color:var(--ink-soft);font-size:clamp(1rem,1.2vw + .6rem,1.12rem);margin:0 0 1.6rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;border:1px solid transparent;cursor:pointer;font:inherit;transition:.18s}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-deep);text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;border-color:var(--brand);color:var(--brand-deep)}
+.btn-ghost:hover{background:var(--surface-alt);text-decoration:none}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff}
+.hero-figure figcaption{font-size:.82rem;color:var(--ink-soft);padding:.55rem .8rem;background:#fff;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem}
+.stat b{display:block;font-size:clamp(1.2rem,2vw,1.6rem);color:var(--brand-deep)}
+.stat span{font-size:.85rem;color:var(--ink-soft)}
+
+/* sections */
+section{padding:clamp(2.4rem,4.5vw,4rem) 0}
+section.alt{background:var(--surface-alt)}
+.sec-head{max-width:44rem;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.4rem,2.2vw,1.95rem);margin:.3rem 0 .6rem;line-height:1.35}
+.sec-head p{color:var(--ink-soft);margin:0}
+.kicker{color:var(--accent);font-weight:800;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase}
+
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;transition:.22s;display:flex;flex-direction:column;gap:.5rem}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d3ee}
+.card h3{margin:0;font-size:1.08rem;color:var(--brand-deep)}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.tag{display:inline-block;background:var(--accent-soft);color:#8a4318;border-radius:999px;padding:.1rem .7rem;font-size:.76rem;font-weight:700;width:fit-content}
+
+/* timeline / process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-weight:800;color:var(--brand);opacity:.5;font-size:1.25rem}
+.step h3{margin:.3rem 0 .4rem;font-size:1.02rem}
+.step p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:.42rem 1rem;cursor:pointer;font:inherit;font-size:.88rem;font-weight:600;transition:.16s}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.work{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:.2s}
+.work:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.work .thumb{aspect-ratio:16/10;overflow:hidden}
+.work .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.work:hover .thumb img{transform:scale(1.05)}
+.work .body{padding:1rem 1.15rem 1.2rem}
+.work h3{margin:.2rem 0 .45rem;font-size:1.02rem}
+.work p{margin:0 0 .8rem;font-size:.9rem;color:var(--ink-soft)}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px dashed var(--line);padding-top:.7rem;font-size:.82rem;color:var(--ink-soft)}
+.like-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.25rem .75rem;cursor:pointer;font:inherit;font-size:.82rem;color:var(--ink-soft);transition:.16s}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty-note{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* two column */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.figure-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
+.figure-card figcaption{font-size:.82rem;color:var(--ink-soft);padding:.7rem 1rem}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.checklist li{padding-left:1.7rem;position:relative;color:var(--ink-soft);font-size:.96rem}
+.checklist li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800}
+
+/* quotes / insight */
+.insight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+.quote{background:#fff;border-left:4px solid var(--accent);border-radius:12px;padding:1.2rem 1.35rem;box-shadow:0 2px 10px rgba(34,55,122,.05)}
+.quote p{margin:0 0 .7rem;color:var(--ink)}
+.quote cite{font-style:normal;font-size:.84rem;color:var(--ink-soft)}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.75rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.2rem;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q:hover{background:var(--surface-alt)}
+.faq-q .ind{color:var(--brand);font-size:1.2rem;transition:transform .2s}
+.faq-item.open .faq-q .ind{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.2rem}
+.faq-a p{margin:0 0 1rem;color:var(--ink-soft);font-size:.95rem}
+
+/* newsletter / cta */
+.cta{background:linear-gradient(135deg,var(--brand-deep),var(--brand));color:#fff;border-radius:22px;padding:clamp(1.8rem,4vw,3rem)}
+.cta h2{margin:.2rem 0 .7rem;font-size:clamp(1.4rem,2.4vw,2rem)}
+.cta p{color:#dbe3fb;margin:0 0 1.4rem;max-width:40rem}
+.cta-form{display:flex;flex-wrap:wrap;gap:.6rem;max-width:34rem}
+.cta-form input{flex:1 1 14rem;padding:.7rem 1rem;border-radius:999px;border:0;font:inherit;outline:none}
+.cta-form .btn{background:var(--accent);color:#fff}
+.cta-form .btn:hover{background:#c9652c}
+.form-msg{font-size:.86rem;color:#ffe6d3;margin-top:.6rem;min-height:1.2em}
+
+/* footer */
+footer.site{background:#161d2b;color:#b9c2d6;padding:clamp(2.2rem,4vw,3.2rem) 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.9rem}
+footer a{color:#b9c2d6}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid #2a3448;margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#8b97ae}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);background:var(--ink);color:#fff;padding:.6rem 1.2rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{position:fixed;right:1.2rem;bottom:1.4rem;border:0;background:var(--brand);color:#fff;width:2.8rem;height:2.8rem;border-radius:50%;cursor:pointer;font-size:1.1rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .card-grid,.work-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  nav.main{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;padding:.6rem .8rem 1rem;box-shadow:var(--shadow)}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem}
+  nav.main a{display:block;padding:.7rem .9rem;border-radius:10px}
+  .burger{display:inline-block}
+  .search-box input{width:7rem}
+  .card-grid,.work-grid,.insight-grid,.split{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .split .figure-card{order:-1}
+}
+@media (max-width:480px){
+  .search-box{display:none}
+  .hero-figure{border-width:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="麻花传媒映画 首页"><span class="dot" aria-hidden="true"></span>麻花传媒映画</a>
+    <nav class="main" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about" class="active">品牌概览</a></li>
+        <li><a href="#works">作品方向</a></li>
+        <li><a href="#process">制作流程</a></li>
+        <li><a href="#team">团队协作</a></li>
+        <li><a href="#insight">行业观察</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <form class="search-box" role="search" id="searchForm">
+        <label for="searchInput" style="position:absolute;left:-9999px">搜索作品方向</label>
+        <input id="searchInput" type="search" placeholder="搜索作品方向…" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">影像制作 · 内容出品</span>
+        <h1>麻花传媒映画</h1>
+        <p class="lead">麻花传媒映画以影像创作为主线，围绕短剧、品牌影像与纪实内容建立稳定的制作方法。从选题策划到成片交付，团队把剧本、拍摄、剪辑与传播放在同一条工作链上，让内容在节奏、质感与完成度之间保持平衡。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#works">浏览作品方向</a>
+          <a class="btn btn-ghost" href="#process">了解制作流程</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>36+</b><span>年度影像项目</span></div>
+          <div class="stat"><b>12</b><span>长期协作团队</span></div>
+          <div class="stat"><b>4K</b><span>主流交付规格</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=70" alt="麻花传媒映画创作团队在拍摄现场调整镜头与灯光" loading="eager" width="1200" height="750">
+        <figcaption>拍摄现场：镜头调度与灯光同步确认，是麻花传媒映画日常制作的一部分。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">品牌概览</span>
+        <h2>把影像当作长期作品来打磨</h2>
+        <p>麻花传媒映画关注的不只是一次拍摄，而是内容从想法到落地的完整过程。团队以制片管理为基础，用相对克制的方式完成创意表达。</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag">内容方向</span>
+          <h3>短剧与系列内容</h3>
+          <p>以人物关系和生活场景为切口，围绕单集节奏与连续叙事组织剧本，让系列内容在有限时长内保持清晰的起承转合。</p>
+        </article>
+        <article class="card">
+          <span class="tag">商业影像</span>
+          <h3>品牌影像与产品片</h3>
+          <p>从产品特点出发设计视觉语言，兼顾画面质感与信息传达，使品牌影像在不同投放场景中保持一致识别度。</p>
+        </article>
+        <article class="card">
+          <span class="tag">纪实表达</span>
+          <h3>人物纪实与幕后记录</h3>
+          <p>通过跟拍与访谈记录真实工作状态，把制作现场、人物选择与行业变化串联起来，形成可供回看的影像档案。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">作品方向</span>
+        <h2>按类型浏览麻花传媒映画的创作样本</h2>
+        <p>以下方向用于说明麻花传媒映画在不同内容类型中的制作侧重。点击标签可筛选，搜索框支持按标题与关键词过滤。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="作品类型筛选">
+        <button class="chip is-on" data-filter="all">全部</button>
+        <button class="chip" data-filter="短剧">短剧</button>
+        <button class="chip" data-filter="品牌">品牌影像</button>
+        <button class="chip" data-filter="纪实">纪实</button>
+        <button class="chip" data-filter="幕后">幕后</button>
+      </div>
+      <div class="work-grid" id="workGrid">
+        <article class="work" data-cat="短剧" data-title="城市夜行 系列短剧 第一季">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="城市夜行系列短剧中的夜景街道与人物剪影" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>城市夜行 · 系列短剧</h3>
+            <p>以夜间城市为背景展开人物关系，重点处理低照度画面与对白节奏，让短剧在有限篇幅内保留情绪层次。</p>
+            <div class="meta"><span>短剧 · 12 集</span><button class="like-btn" data-like="128">赞 128</button></div>
+          </div>
+        </article>
+        <article class="work" data-cat="品牌" data-title="晨光生活 品牌形象片">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=70" alt="晨光生活品牌形象片中的室内生活场景与自然光" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>晨光生活 · 品牌形象片</h3>
+            <p>围绕日常使用场景构建画面，强调光线与材质的表现力，帮助品牌形象在传播中形成稳定记忆点。</p>
+            <div class="meta"><span>品牌影像 · 90 秒</span><button class="like-btn" data-like="96">赞 96</button></div>
+          </div>
+        </article>
+        <article class="work" data-cat="纪实" data-title="片场手记 人物纪实">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=70" alt="片场手记人物纪实现场的工作台与设备" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>片场手记 · 人物纪实</h3>
+            <p>跟拍制作团队的一天，以访谈与现场声音组成叙事，记录影像工作背后的协作细节与临时调整。</p>
+            <div class="meta"><span>纪实 · 18 分钟</span><button class="like-btn" data-like="74">赞 74</button></div>
+          </div>
+        </article>
+        <article class="work" data-cat="幕后" data-title="一场夜戏是怎样完成的">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="麻花传媒映画幕后记录中摄影机与灯架布置" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>一场夜戏是怎样完成的</h3>
+            <p>从分镜拆解到灯位调整，完整呈现夜戏拍摄的准备过程，也说明麻花传媒映画对现场秩序的重视。</p>
+            <div class="meta"><span>幕后 · 8 分钟</span><button class="like-btn" data-like="58">赞 58</button></div>
+          </div>
+        </article>
+        <article class="work" data-cat="短剧" data-title="周五咖啡馆 轻喜剧短剧">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=70" alt="周五咖啡馆轻喜剧短剧中的咖啡馆桌面与人物对话" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>周五咖啡馆 · 轻喜剧短剧</h3>
+            <p>以固定场景承载人物往来，用轻量对白和细节反应推动情节，适合系列化开发与连续更新。</p>
+            <div class="meta"><span>短剧 · 10 集</span><button class="like-btn" data-like="143">赞 143</button></div>
+          </div>
+        </article>
+        <article class="work" data-cat="品牌" data-title="手作器物 产品影像">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&w=800&q=70" alt="手作器物产品影像中的器物特写与质感细节" loading="lazy" width="800" height="500"></div>
+          <div class="body">
+            <h3>手作器物 · 产品影像</h3>
+            <p>通过微距与慢速运动展示器物细节，在信息说明与视觉审美之间寻找平衡，适配多种投放比例。</p>
+            <div class="meta"><span>品牌影像 · 45 秒</span><button class="like-btn" data-like="87">赞 87</button></div>
+          </div>
+        </article>
+        <p class="empty-note" id="emptyNote" hidden>没有匹配的作品方向，换个关键词或切换标签试试。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">制作流程</span>
+        <h2>麻花传媒映画的四段式制作方法</h2>
+        <p>流程并不复杂，关键在于每个环节都有明确的交付物与确认节点，让创作与执行保持同步。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>选题与剧本</h3>
+          <p>先确定内容目标与受众，再完成故事梗概、分集结构与分镜初稿，减少现场临时修改带来的损耗。</p>
+        </article>
+        <article class="step">
+          <h3>筹备与勘景</h3>
+          <p>结合场地、演员与设备条件安排拍摄计划，提前确认灯光、声音与美术方向，把风险控制在开机之前。</p>
+        </article>
+        <article class="step">
+          <h3>拍摄与现场管理</h3>
+          <p>按场次推进拍摄，现场记录素材编号与场记信息，方便后期快速检索，也便于补拍时对照。</p>
+        </article>
+        <article class="step">
+          <h3>后期与交付</h3>
+          <p>完成剪辑、调色、混音与字幕，根据发布平台输出不同画幅与码率版本，并留档工程文件。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="team">
+    <div class="wrap split">
+      <figure class="figure-card">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1100&q=70" alt="麻花传媒映画团队围坐讨论剧本与拍摄安排" loading="lazy" width="1100" height="730">
+        <figcaption>团队围读：剧本讨论与拍摄计划同步推进。</figcaption>
+      </figure>
+      <div>
+        <span class="kicker">团队协作</span>
+        <h2>让每个岗位都能看见完整作品</h2>
+        <p style="color:var(--ink-soft)">麻花传媒映画采用小规模核心团队加项目制协作的方式。编剧、导演、摄影、剪辑与制片在同一个沟通节奏里工作，避免信息在交接中丢失。</p>
+        <ul class="checklist">
+          <li>剧本围读与拍摄计划同步确认，减少理解偏差。</li>
+          <li>现场以场记表串联素材、声音与镜头备注。</li>
+          <li>后期阶段保留导演与剪辑的双向反馈通道。</li>
+          <li>项目结束进行复盘，把经验沉淀为可复用的清单。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="insight">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">行业观察</span>
+        <h2>影像内容正在发生的变化</h2>
+        <p>从观看习惯到制作工具，影像内容的生产方式在持续调整。以下是麻花传媒映画在项目实践中形成的几点观察。</p>
+      </div>
+      <div class="insight-grid">
+        <article class="quote">
+          <p>观众对开头几秒的判断越来越快，内容需要在最短时间里给出清晰的场景与人物关系，而不是把所有信息留到最后。</p>
+          <cite>—— 关于短内容节奏的观察</cite>
+        </article>
+        <article class="quote">
+          <p>小团队也能完成高质量影像，前提是把流程拆细、把沟通前置，设备并不是唯一的门槛。</p>
+          <cite>—— 关于制作组织方式的观察</cite>
+        </article>
+        <article class="quote">
+          <p>品牌影像正在从单向展示转向场景化叙述，观众更愿意看到产品如何进入真实生活。</p>
+          <cite>—— 关于商业影像的观察</cite>
+        </article>
+        <article class="quote">
+          <p>幕后内容本身也具有传播价值，它让作品之外的协作过程被看见，也让团队的专业度更具体。</p>
+          <cite>—— 关于纪实内容的观察</cite>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问答</span>
+        <h2>关于麻花传媒映画的常见问题</h2>
+        <p>点击问题可展开查看回答。</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">麻花传媒映画主要承接哪些类型的影像项目？<span class="ind" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>主要覆盖短剧与系列内容、品牌形象片、产品影像以及人物纪实。不同项目会先确认内容目标与发布场景，再决定拍摄规格与制作周期。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">从沟通到交付通常需要多长时间？<span class="ind" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>时间取决于内容体量与拍摄条件。一般单支短片从筹备到交付约数周，系列内容则按集数分阶段推进。具体计划会在前期确认后形成书面排期。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">后期阶段可以修改几次？<span class="ind" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>通常设置初剪确认与精剪确认两个节点，在每个节点内集中反馈，有助于保持修改效率，也避免反复调整影响整体节奏。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">影像素材会如何归档？<span class="ind" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>项目结束后会按场次整理素材、工程文件与成片版本，并保留交付清单，方便后续复用或补剪。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <span class="kicker" style="color:#ffd9c2">保持联系</span>
+        <h2>订阅麻花传媒映画的制作手记</h2>
+        <p>我们会不定期整理拍摄现场记录、后期经验与内容观察，以邮件形式发送。留下邮箱即可订阅，也可以随时取消。</p>
+        <form class="cta-form" id="subscribeForm">
+          <label for="emailInput" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input id="emailInput" type="email" placeholder="请输入邮箱地址" required>
+          <button class="btn" type="submit">订阅手记</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>麻花传媒映画</h3>
+        <p style="margin:0;font-size:.9rem;max-width:22rem">以影像制作为主线，记录内容从想法到成片的过程。关注叙事节奏、画面质感与团队协作。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#about">品牌概览</a></li>
+          <li><a href="#works">作品方向</a></li>
+          <li><a href="#process">制作流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容</h3>
+        <ul>
+          <li><a href="#team">团队协作</a></li>
+          <li><a href="#insight">行业观察</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li><a href="#contact">订阅手记</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 麻花传媒映画 · 内容与影像制作观察</span>
+      <span>页面内容用于品牌信息展示</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* mobile nav */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('siteNav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'收起导航菜单':'展开导航菜单');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* active nav on scroll */
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(l){l.classList.remove('active');});
+          var idx=sections.indexOf(en.target);
+          if(idx>-1) links[idx].classList.add('active');
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    sections.forEach(function(s){if(s)io.observe(s);});
+  }
+
+  /* toast */
+  var toast=document.getElementById('toast'),toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1900);
+  }
+
+  /* filter + search */
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var works=[].slice.call(document.querySelectorAll('.work'));
+  var emptyNote=document.getElementById('emptyNote');
+  var activeFilter='all';
+  var query='';
+
+  function applyFilter(){
+    var shown=0;
+    works.forEach(function(w){
+      var okCat=activeFilter==='all'||w.getAttribute('data-cat')===activeFilter;
+      var title=(w.getAttribute('data-title')||'')+' '+w.textContent;
+      var okQuery=!query||title.toLowerCase().indexOf(query)>-1;
+      var show=okCat&&okQuery;
+      w.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    emptyNote.hidden=shown!==0;
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('is-on');});
+      c.classList.add('is-on');
+      activeFilter=c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  var searchForm=document.getElementById('searchForm');
+  var searchInput=document.getElementById('searchInput');
+  searchForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    query=searchInput.value.trim().toLowerCase();
+    applyFilter();
+    if(query){
+      showToast(query?'已筛选与“'+searchInput.value.trim()+'”相关的内容':'');
+      document.getElementById('works').scrollIntoView({behavior:'smooth'});
+    }
+  });
+  searchInput.addEventListener('input',function(){
+    query=searchInput.value.trim().toLowerCase();
+    applyFilter();
+  });
+
+  /* likes */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.getAttribute('data-like'),10)||0;
+      var on=btn.classList.toggle('on');
+      btn.textContent=on?'已赞 '+(base+1):'赞 '+base;
+      showToast(on?'已加入点赞':'已取消点赞');
+    });
+  });
+
+  /* faq */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+      var panel=item.querySelector('.faq-a');
+      panel.style.maxHeight=open?panel.scrollHeight+'px':'0';
+    });
+  });
+
+  /* subscribe */
+  var form=document.getElementById('subscribeForm');
+  var msg=document.getElementById('formMsg');
+  var email=document.getElementById('emailInput');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      msg.textContent='请输入有效的邮箱地址。';
+      return;
+    }
+    msg.textContent='订阅成功，制作手记将发送至 '+v+'。';
+    email.value='';
+  });
+
+  /* back to top */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>500){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"麻花传媒映画",
+  "description":"麻花传媒映画以影像制作与内容出品为核心，覆盖短剧、品牌影像、产品影像与人物纪实等方向。",
+  "url":"https://example.com/",
+  "foundingDate":"2019",
+  "knowsAbout":["短剧制作","品牌影像","产品影像","人物纪实","后期剪辑","影像制作流程"],
+  "sameAs":[]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"麻花传媒映画",
+  "url":"https://example.com/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
